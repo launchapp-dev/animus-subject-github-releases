@@ -1,0 +1,76 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-github-releases"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "GitHub releases subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-github-releases"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "subject/create",
+  "subject/update",
+  "subject/status",
+  "github.release/list",
+  "github.release/get",
+  "github.release/schema",
+  "github.release/create",
+  "github.release/update",
+  "github.release/status",
+  "health/check",
+]
+subject_kinds = ["github.release"]
+
+[[env]]
+key = "GITHUB_TOKEN"
+description = "GitHub token with Releases read/write permissions."
+required = true
+sensitive = true
+
+[[env]]
+key = "GITHUB_OWNER"
+description = "GitHub repository owner."
+required = true
+
+[[env]]
+key = "GITHUB_REPO"
+description = "GitHub repository name."
+required = true
+
+[[env]]
+key = "GITHUB_API_URL"
+description = "Optional GitHub REST API base URL. Defaults to https://api.github.com."
+required = false
+
+[[env]]
+key = "GITHUB_WEB_URL"
+description = "Optional GitHub web base URL. Defaults to https://github.com."
+required = false
+
+[[env]]
+key = "GITHUB_API_VERSION"
+description = "Optional GitHub REST API version. Defaults to 2026-03-10."
+required = false
+
+[[env]]
+key = "GITHUB_RELEASE_DRAFT"
+description = "Optional local draft filter, true or false."
+required = false
+
+[[env]]
+key = "GITHUB_RELEASE_PRERELEASE"
+description = "Optional local prerelease filter, true or false."
+required = false
+
+[[env]]
+key = "GITHUB_RELEASE_QUERY"
+description = "Optional local text query applied to list calls."
+required = false
